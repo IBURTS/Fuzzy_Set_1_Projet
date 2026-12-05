@@ -1,0 +1,84 @@
+{
+  "personality": {
+    "t1": 4,
+    "t2": 35,
+    "t3": "Local life",
+    "t4": 15,
+    "t5": 2,
+    "t7": 6,
+    "t8": 4,
+    "t9": 4,
+    "t10": 4,
+    "t11": 4,
+    "t12": 90,
+    "t13": 90,
+    "t14": 7,
+    "t15": "A combination of both",
+    "t16": 75,
+    "t17": 6,
+    "t18": 4,
+    "t19": 6,
+    "t20": 6,
+    "t21": 3,
+    "t22": "Cool",
+    "t23": 6,
+    "t24": 7,
+    "t25": 65,
+    "t26": 4,
+    "t27": "No preference",
+    "t28": 4,
+    "t29": 4
+  },
+  "trip": {
+    "t1": 7,
+    "t2": 35,
+    "t3": [
+      "Adventure & Sports",
+      "Nature & Landscapes",
+      "Unique Experiences"
+    ],
+    "t4": 10,
+    "t5": 2,
+    "t6": 3,
+    "t7": 4,
+    "t10": 50,
+    "t11": 4,
+    "t12": 90,
+    "t13": [
+      "Mountains",
+      "Forests"
+    ],
+    "t14": 7,
+    "t18": {
+      "preferred": 1600,
+      "maximum": 2200,
+      "currency": "CHF"
+    },
+    "t21": 2,
+    "t22": "Mild",
+    "t23": [
+      "Walking",
+      "Bicycle"
+    ],
+    "t24": 7,
+    "t25": [
+      "Festivals"
+    ],
+    "t26": 4,
+    "t27": [
+      "Group activities"
+    ],
+    "t28": 4
+  },
+  "trip_details": {
+    "number_of_travellers": 1,
+    "traveller_ages": [
+      30
+    ],
+    "duration_days": 7,
+    "flexible_duration": false,
+    "start_date": null,
+    "end_date": null,
+    "flexible_dates": false
+  }
+}

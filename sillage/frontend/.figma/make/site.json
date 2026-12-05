@@ -1,0 +1,10 @@
+{
+  "description": "Plan personalized trips with personality-based travel profiles, flexible preference matching, destination inspiration, and hotel booking options.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
