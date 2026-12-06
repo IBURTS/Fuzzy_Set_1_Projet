@@ -6,11 +6,28 @@ The recommendation model uses 29 travel-related themes, organized into three dim
 
 ## Project Structure
 
-- `Sillage_fuzzy_model.ipynb` — Jupyter notebook containing the recommendation model and its technical evaluation.
-- `cities.csv` — Dataset of 50 European destinations used by the notebook.
-- `sillage/backend/` — Python recommendation engine and API.
-- `sillage/frontend/` — Interactive application interface.
-- `requirements.txt` — Python dependencies.
+Fuzzy_Set_1_Projet/
+├── sillage/
+│   ├── backend/
+│   │   ├── main.py                 - FastAPI application and HTTP endpoints
+│   │   ├── fuzzy_model.py          - Python compatibility + fuzzy recommendation engine
+│   │   ├── cities.csv              - Dataset of 50 European destinations used by the notebook
+│   │   └── ...                     - Supporting and test files
+│   └── frontend/
+│       ├── src/
+│       │   ├── App.tsx             - Main React interface
+│       │   ├── TripQuestionnaire.tsx
+│       │   ├── data/               - Questionnaire definitions and badge logic
+│       │   └── types/              - Shared frontend TypeScript types
+│       ├── package.json
+│       └── ...                     - Vite and TypeScript configuration
+├── Sillage_fuzzy_model.ipynb       - Jupyter notebook containing the recommendation model and its technical evaluation
+├── cities.csv                      - Dataset of 50 European destinations used by the notebook
+├── Fuzzy_report.pdf                - Repport
+├── requirements.txt                - Python dependencies
+└── README.md
+
+
 
 ## Recommendation Model
 
@@ -35,11 +52,72 @@ Maximum budget constraints are applied when ranking destinations.
 3. Make sure `cities.csv` is available in the same directory, or upload it when prompted.
 4. Run the notebook cells in order.
 
+
 ## Application
 
-The application is organized into a Python backend and a frontend.
+Sillage includes an interactive web application that connects the questionnaires to the fuzzy recommendation model.
 
-The backend uses `sillage/backend/fuzzy_model.py` to calculate recommendations from questionnaire responses.
+### Architecture
+
+The application follows a client-server architecture:
+
+- **Frontend (React, TypeScript, Vite):** Provides the user interface, the Personality Test, the Trip Questionnaire, and the recommendation results.
+- **Backend (Python, FastAPI):** Receives and validates questionnaire responses, executes the fuzzy recommendation engine, and returns the three highest-ranked eligible destinations.
+
+The backend uses `sillage/backend/fuzzy_model.py`, which contains the recommendation engine extracted from the Jupyter notebook.
+
+The application also assigns one of four traveler badges based on similarity to the synthetic personality profiles: Adventure Lover, Relaxation Lover, Food Explorer, and Balanced Traveler. This classification is separate from the Mamdani recommendation model.
+
+### Running the Application
+
+The backend and frontend must be started separately.
+
+**1. Start the backend**
+
+Open a terminal in the repository's root directory:
+
+```powershell
+cd sillage/backend
+
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r ../../requirements.txt
+
+python -m uvicorn main:app --reload
+```
+
+The backend runs at `http://127.0.0.1:8000`.
+
+API documentation is available at `http://127.0.0.1:8000/docs`.
+
+**2. Start the frontend**
+
+Open a second terminal in the repository's root directory:
+
+```powershell
+cd sillage/frontend
+
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite (configured as `http://localhost:8443`).
+
+Both terminals must remain running while using the application.
+
+### Application Workflow
+
+1. The user completes the 28-question Personality Test and receives a traveler badge.
+2. The user creates a trip, provides practical travel details, and completes the 21-question Trip Questionnaire.
+3. The frontend sends the questionnaire responses to the FastAPI backend through an HTTP POST request.
+4. The backend evaluates the destination dataset, calculates fuzzy suitability scores, and applies budget constraints.
+5. The frontend displays the three highest-ranked eligible destinations with their scores and diagnostic information.
+
+### Current Limitations
+
+The application currently runs locally and requires both the frontend and backend servers.
+
+Some interface elements remain demonstrative, and the dataset contains synthetic estimates rather than verified travel information. The application is intended to demonstrate the integration and behavior of the fuzzy recommendation system, not to provide validated real-world travel recommendations.
 
 ## Evaluation
 
