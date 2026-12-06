@@ -4,28 +4,31 @@ Sillage is a travel destination recommendation system that combines general trav
 
 The recommendation model uses 29 travel-related themes, organized into three dimensions: Experiences, Comfort, and Practical Considerations. A Mamdani fuzzy inference system evaluates and ranks destinations according to their compatibility with the traveler.
 
+
 ## Project Structure
 
+```text
 Fuzzy_Set_1_Projet/
 ├── sillage/
 │   ├── backend/
-│   │   ├── main.py                 - FastAPI application and HTTP endpoints
-│   │   ├── fuzzy_model.py          - Python compatibility + fuzzy recommendation engine
-│   │   ├── cities.csv              - Dataset of 50 European destinations used by the notebook
-│   │   └── ...                     - Supporting and test files
+│   │   ├── main.py                  - FastAPI application and HTTP endpoints
+│   │   ├── fuzzy_model.py           - Python fuzzy recommendation engine
+│   │   ├── cities.csv               - Destination dataset used by the application
+│   │   └── ...                      - Supporting and test files
 │   └── frontend/
 │       ├── src/
-│       │   ├── App.tsx             - Main React interface
+│       │   ├── App.tsx              - Main React interface
 │       │   ├── TripQuestionnaire.tsx
-│       │   ├── data/               - Questionnaire definitions and badge logic
-│       │   └── types/              - Shared frontend TypeScript types
+│       │   ├── data/                - Questionnaires and badge classification
+│       │   └── types/               - TypeScript types
 │       ├── package.json
-│       └── ...                     - Vite and TypeScript configuration
-├── Sillage_fuzzy_model.ipynb       - Jupyter notebook containing the recommendation model and its technical evaluation
-├── cities.csv                      - Dataset of 50 European destinations used by the notebook
-├── Fuzzy_report.pdf                - Repport
-├── requirements.txt                - Python dependencies
+│       └── ...                      - Vite and TypeScript configuration
+├── Sillage_fuzzy_model.ipynb        - Fuzzy model and experimental evaluation
+├── cities.csv                       - Destination dataset used by the notebook
+├── Fuzzy_report.pdf                 - Project report
+├── requirements.txt                 - Python dependencies
 └── README.md
+```
 
 
 
