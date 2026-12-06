@@ -7,7 +7,7 @@ export interface TripQuestion {
   options?: string[]
 }
 
-// Matches TRIP_QUESTIONS and question_types in ASillage_fuzzy_model_evaluation_updated.ipynb.
+// Matches TRIP_QUESTIONS and question_types
 export const tripQuestions: TripQuestion[] = [
   { id: 't1', type: 'scale_7', title: 'How different from your everyday environment would you like this trip to feel?' },
   { id: 't2', type: 'slider_100', title: 'Are you interested in trying the local gastronomy?' },
