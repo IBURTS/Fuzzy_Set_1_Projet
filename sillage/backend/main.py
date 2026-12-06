@@ -144,7 +144,7 @@ def receive_recommendations(request: RecommendationRequest):
 
     top_three = eligible.head(3)
 
-    # 5. Prepare a JSON response
+    # 5. Here prepare a JSON response
     recommendations = []
 
     for _, row in top_three.iterrows():

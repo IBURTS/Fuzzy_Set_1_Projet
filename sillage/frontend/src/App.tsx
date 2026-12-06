@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import type { RecommendationRequest } from './types/recommendation'
 import { personalityQuestions } from './data/personalityQuestions'
 import TripQuestionnaire from './TripQuestionnaire'
+import { classifyTravellerBadge } from './data/travellerBadges'
 
 const photos = {
   barcelona:
@@ -40,94 +41,6 @@ const visited = [
   { id: 'bali', city: 'Ubud', country: 'Indonesia', date: 'August 2022', type: 'Rest & wellbeing', icon: 'wave', x: 79, y: 61, color: '#ffb547', text: 'Rice fields, ocean and a slower pace.' },
   { id: 'new-york', city: 'New York', country: 'United States', date: 'October 2021', type: 'City break', icon: 'city', x: 27, y: 38, color: '#74767b', text: 'Museums, jazz and energy around the clock.' },
 ]
-
-function FuzzyControl({ label, value, onChange, low, high }: { label: string; value: number; onChange: (value: number) => void; low: string; high: string }) {
-  function updateFromPointer(event: React.PointerEvent<HTMLDivElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect()
-    onChange(Math.round(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)) * 100))
-  }
-
-  return (
-    <div className="moment-control">
-      <span><b>{label}</b><small>{low} — {high}</small></span>
-      <div
-        className="drag-slider"
-        role="slider"
-        tabIndex={0}
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={value}
-        onPointerDown={event => {
-          event.preventDefault()
-          event.currentTarget.setPointerCapture(event.pointerId)
-          updateFromPointer(event)
-        }}
-        onPointerMove={event => {
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) updateFromPointer(event)
-        }}
-        onKeyDown={event => {
-          if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') onChange(Math.max(0, value - 1))
-          if (event.key === 'ArrowRight' || event.key === 'ArrowUp') onChange(Math.min(100, value + 1))
-        }}
-      >
-        <i style={{ width: `${value}%` }} />
-        <b style={{ left: `${value}%` }} />
-      </div>
-      <output>{value}</output>
-    </div>
-  )
-}
-
-function MomentCompass() {
-  const [energy, setEnergy] = useState(48)
-  const [surprise, setSurprise] = useState(72)
-  const [social, setSocial] = useState(35)
-  const mood = energy < 35 ? 'Slow & grounded' : energy > 70 ? 'Lively & open' : surprise > 60 ? 'Curious & free' : 'Gentle & balanced'
-  const plan = energy < 35
-    ? ['Neighbourhood café', 'Hidden garden', 'Dinner nearby']
-    : social > 65
-      ? ['Lively market', 'Small-group workshop', 'Local concert']
-      : ['Unexpected gallery', 'Scenic crossing', 'Spontaneous dinner']
-
-  return (
-    <section className="moment-section">
-      <div className="moment-intro">
-        <span className="eyebrow">FUZZY · LIVE</span>
-        <h2>Your profile says who you are.<br />Your mood suggests what to do today.</h2>
-        <p>The Mood Compass adjusts your day without changing your permanent preferences.</p>
-        <div className="moment-sliders">
-          {[
-            ['Energy', energy, setEnergy, 'Low', 'Buzzing'],
-            ['Spontaneity', surprise, setSurprise, 'Reassuring', 'Surprising'],
-            ['Social energy', social, setSocial, 'Solo', 'Very social'],
-          ].map(([label, value, setter, low, high]) => <FuzzyControl key={label as string} label={label as string} value={value as number} onChange={setter as (v: number) => void} low={low as string} high={high as string} />)}
-        </div>
-      </div>
-      <div className="fuzzy-analysis">
-        <div className="status-block">
-          <div><small>CURRENT STATUS</small><span>{Math.round((energy + surprise + (100 - social)) / 3)}% aligned</span></div>
-          <strong>{mood}</strong>
-          <p>A temporary state, calculated without changing your traveller profile.</p>
-        </div>
-        <div className="fuzzy-memberships">
-          <small>FUZZY MEMBERSHIP LEVELS</small>
-          {[
-            ['Calm', Math.max(8, 72 - energy)],
-            ['Balanced', 100 - Math.abs(50 - energy)],
-            ['Intense', Math.max(6, energy - 18)],
-          ].map(([label, score]) => <div key={label as string}><span>{label as string}</span><i><b style={{ width: `${score}%` }}/></i><output>{score}%</output></div>)}
-        </div>
-        <div className="active-rule"><small>ACTIVE RULE 07</small><p>IF spontaneity is <b>high</b> AND energy is <b>medium</b>, THEN pace is <b>curious & free</b>.</p></div>
-      </div>
-      <div className="instant-plan">
-        <span className="eyebrow dark">YOUR REMIXED DAY</span>
-        {plan.map((item, i) => <div className="instant-item" key={item}><span>0{i + 1}</span><div><strong>{item}</strong><small>{i === 0 ? '10:00 · nearby' : i === 1 ? '14:30 · flexible' : '19:30 · open booking'}</small></div></div>)}
-        <button>Apply to my day <Icon name="arrow" size={16}/></button>
-      </div>
-    </section>
-  )
-}
 
 function TravelMap() {
   const [selected, setSelected] = useState(visited[0])
@@ -386,13 +299,12 @@ function TripResults({
 function App() {
   const [onboarding, setOnboarding] = useState<'welcome' | 'quiz' | 'done' | null>('welcome')
   const [question, setQuestion] = useState(0)
-  const [answers, setAnswers] = useState<number[]>([])
   const [tripOpen, setTripOpen] = useState(false)
   const [tripStep, setTripStep] = useState(0)
   const [tripChoice, setTripChoice] = useState('A destination')
   const [tripLocation, setTripLocation] = useState('Barcelona')
   const [tripPrompt, setTripPrompt] = useState('Sun & warmth')
-  const [page, setPage] = useState<'home' | 'trips' | 'results'>('home')
+  const [page, setPage] = useState<'home' | 'trips' | 'results' | 'profile'>('home')
   const [destinations, setDestinations] = useState<
     { id: string; name: string; country: string }[]
   >([])
@@ -424,13 +336,12 @@ function App() {
     })
 
 
+  
+  const profile = useMemo(
+    () => classifyTravellerBadge(personalityAnswers),
+    [personalityAnswers]
+  )
 
-  const profile = useMemo(() => {
-    const total = answers.reduce((a, b) => a + b, 0)
-    if (total <= 1) return { name: 'The curious urbanite', color: '#a85d40', note: 'Culture 86% · Food 74%' }
-    if (total >= 5) return { name: 'The flexible explorer', color: '#56775c', note: 'Flexibility 91% · Discovery 82%' }
-    return { name: "The gentle adventurer", color: '#407064', note: 'Nature 88% · Gentle pace 76%' }
-  }, [answers])
 
   useEffect(() => {
     console.log("Personality answers:", personalityAnswers)
@@ -527,13 +438,18 @@ function App() {
         <button className="brand" aria-label="Sillage, home" onClick={() => setPage('home')}><span>s</span>sillage.</button>
         <nav>
           <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}><Icon name="home" /><span>Home</span></button>
-          <button className={page === 'results' ? 'active' : ''}><Icon name="compass" /><span>Explore</span></button>
           <button className={page === 'trips' ? 'active' : ''} onClick={() => setPage('trips')}><Icon name="map" /><span>My trips</span></button>
-          <button><Icon name="user" /><span>Profile</span></button>
+          <button
+            className={page === 'profile' ? 'active' : ''}
+            onClick={() => setPage('profile')}
+          >
+            <Icon name="user" />
+            <span>Profile</span>
+          </button>
         </nav>
         <div className="side-profile">
           <div className="mini-avatar">AM</div>
-          <div><strong>Alex Martin</strong><small>{profile.name}</small></div>
+          <div><strong>Alex Martin</strong><small>{profile?.name ?? 'Profile not completed'}</small></div>
         </div>
       </aside>
 
@@ -563,11 +479,11 @@ function App() {
           <article className="profile-card">
             <span className="eyebrow"><Icon name="spark" size={14} /> YOUR PROFILE</span>
             <div className="profile-symbol"><span /><span /><span /></div>
-            <h3>{profile.name}</h3>
+            <h3>{profile?.name ?? 'Profile not completed'}</h3>
             <p>Your preferences are nuanced. Our fuzzy logic balances each suggestion around how you feel today.</p>
             <div className="weight-row"><span>Culture</span><b style={{ width: '86%' }} /></div>
             <div className="weight-row"><span>Freedom</span><b style={{ width: '72%' }} /></div>
-            <button onClick={() => { setQuestion(0); setAnswers([]); setOnboarding('quiz') }}>Adjust my profile <Icon name="sliders" size={17} /></button>
+            <button onClick={() => { setQuestion(0); setOnboarding('quiz') }}>Adjust my profile <Icon name="sliders" size={17} /></button>
           </article>
           <article className="place-card">
             <div className="place-image" style={{ backgroundImage: `url(${photos.city})` }}><span>89% for you</span></div>
@@ -577,14 +493,52 @@ function App() {
             <div className="place-image" style={{ backgroundImage: `url(${photos.aerial})` }}><span>84% for you</span></div>
             <div className="place-copy"><small>ESCAPE · 7–10 DAYS</small><h3>La dolce vita in Tuscany</h3><p>Villages, markets and scenic roads at your own pace.</p></div>
           </article>
-        </div><MomentCompass /></> : page === 'trips' ? <TravelMap /> : 
+        </div></> : page === 'trips' ? (
+          <TravelMap />
+        ) : page === 'profile' ? (
+          <section className="profile-page">
+            <h2>Your profile</h2>
+
+            <article className="profile-card">
+              <span className="eyebrow">
+                <Icon name="spark" size={14} /> YOUR TRAVELLER BADGE
+              </span>
+
+              <div className="profile-symbol">
+                <span /><span /><span />
+              </div>
+
+              <h3>{profile?.name ?? 'Profile not completed'}</h3>
+              <p>
+                {profile?.description ??
+                  'Complete the Personality Test to discover your traveller profile.'}
+              </p>
+
+              {profile && (
+                <div className="result-pill">{profile.note}</div>
+              )}
+
+              <button
+                onClick={() => {
+                  setQuestion(0)
+                  setOnboarding('quiz')
+                }}
+              >
+                {profile ? 'Adjust my profile' : 'Complete my profile'}
+                <Icon name="sliders" size={17} />
+              </button>
+            </article>
+          </section>
+        ) : (
           <TripResults
             recommendations={recommendations}
             onRestart={() => {
               setTripStep(0)
               setTripOpen(true)
             }}
-          />}
+          />
+        )}
+
 
       </main>
 
@@ -707,9 +661,9 @@ function App() {
             {onboarding === 'done' && <>
               <div className="badge-bloom"><span /></div>
               <span className="eyebrow dark">YOUR TRAVELLER BADGE</span>
-              <h2>{profile.name}</h2>
-              <p>Your curiosity leaves room for the unexpected. We will favour cultural experiences, a flexible pace and several alternatives.</p>
-              <div className="result-pill">{profile.note}</div>
+              <h2>{profile?.name ?? 'Profile not completed'}</h2>
+              <p>{profile?.description}</p>
+              <div className="result-pill">{profile?.note}</div>
               <button className="primary" onClick={() => setOnboarding(null)}>See my inspiration <Icon name="arrow" size={17} /></button>
             </>}
           </div>
