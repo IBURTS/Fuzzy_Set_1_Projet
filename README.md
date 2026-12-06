@@ -109,12 +109,15 @@ Open the local URL displayed by Vite (configured as `http://localhost:8443`).
 Both terminals must remain running while using the application.
 
 ### Application Workflow
+To obtain destination recommendations, users must follow these steps:
 
 1. The user completes the 28-question Personality Test and receives a traveler badge.
 2. The user creates a trip, provides practical travel details, and completes the 21-question Trip Questionnaire.
 3. The frontend sends the questionnaire responses to the FastAPI backend through an HTTP POST request.
 4. The backend evaluates the destination dataset, calculates fuzzy suitability scores, and applies budget constraints.
 5. The frontend displays the three highest-ranked eligible destinations with their scores and diagnostic information.
+
+Important: The Personality Test must be completed before requesting recommendations for a new trip. Otherwise, the backend cannot process the request because the required personality responses are missing.
 
 ### Current Limitations
 
