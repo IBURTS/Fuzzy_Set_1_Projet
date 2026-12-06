@@ -69,7 +69,7 @@ The application follows a client-server architecture:
 
 The backend uses `sillage/backend/fuzzy_model.py`, which contains the recommendation engine extracted from the Jupyter notebook.
 
-The application also assigns one of four traveler badges based on similarity to the synthetic personality profiles: Adventure Lover, Relaxation Lover, Food Explorer, and Balanced Traveler. This classification is separate from the Mamdani recommendation model.
+The application also assigns one of four traveler badges based on similarity to the synthetic personality profiles: Adventure Lover, Relaxation Lover, Food Explorer, and Balanced Traveler.
 
 ### Running the Application
 
